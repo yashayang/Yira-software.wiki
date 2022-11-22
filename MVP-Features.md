@@ -6,7 +6,7 @@
 * Users has to login to use the features.
 * Logged out users are directed to the home page.
 
-## 2. Issues (tickets)
+## 2. Issues (a.k.a. tickets or cards)
 
 * Logged in users can create new issues(AWS).
 * Logged in users can edit issues.
