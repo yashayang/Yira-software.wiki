@@ -221,16 +221,16 @@ user's information.
     }
     ```
 
-## PRODUCT LISTINGS
+## ISSUES
 
-### Get all Products
+### Get all Phases and Issues
 
-Returns all the Products.
+Returns all the phases and issues for the project.
 
-* Require Authentication: false
+* Require Authentication: True
 * Request
   * Method: GET
-  * URL: /api/products
+  * URL: /api/projects
   * Body: none
 
 * Successful Response
@@ -241,63 +241,71 @@ Returns all the Products.
 
     ```json
     {
-      "Products": [
-        {
-          "id": 1,
-          "sellerId": 1,
-          "category": "Christmas",
-          "name": "Christmas Tree",
-          "description": "This is a very pretty Christmas Tree",
-          "price": 123.0,
-          "stock": 50,
-          "previewImage": "image url"
-        }
+      "AllPhases": [
+       {
+         "id": 1,
+         "title": "TO DO",
+         "project_id": 1,
+         "owner_id": 1,
+         "created_at": "2022-11-22 08:54:36",
+         "updated_at": "2022-11-22 08:54:36",
+         "Issues": [
+          {
+            "id": 1,
+            "title": first issue,
+            "phase_id": 1,
+            "owner_id": 1,
+            "created_at": "2022-11-22 08:54:36",
+            "updated_at": "2022-11-22 08:54:36",
+          },
+          {
+            "id": 2,
+            "title": Second issue,
+            "phase_id": 1,
+            "owner_id": 1,
+            "created_at": "2022-11-22 08:54:36",
+            "updated_at": "2022-11-22 08:54:36",
+          },
+         ]
+       },
+       {
+         "id": 2,
+         "title": "IN PROGRESS",
+         "project_id": 2,
+         "owner_id": 1,
+         "created_at": "2022-11-22 08:54:36",
+         "updated_at": "2022-11-22 08:54:36",
+         "AllIssues": [
+          {
+            "id": 3,
+            "title": Third issue,
+            "phase_id": 2,
+            "owner_id": 1,
+            "created_at": "2022-11-22 08:54:36",
+            "updated_at": "2022-11-22 08:54:36",
+          },
+          {
+            "id": 4,
+            "title": Forth issue,
+            "phase_id": 2,
+            "owner_id": 1,
+            "created_at": "2022-11-22 08:54:36",
+            "updated_at": "2022-11-22 08:54:36",
+          },
+         ]
+       },
       ]
     }
     ```
 
-### Get all Products listed by the Current User
+### Get details of a Issue
 
-Returns all the products listed (created) by the current user.
+Returns the details of an issue specified by its id.
 
-* Require Authentication: true
+* Require Authentication: True
 * Request
   * Method: GET
-  * URL: /api/products/current
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Products": [
-        {
-          "id": 1,
-          "sellerId": 1,
-          "category": "Christmas",
-          "name": "Christmas Tree",
-          "description": "This is a very pretty Christmas Tree",
-          "price": 123.0,
-          "stock": 50,
-          "avgRating": 4.5,
-          "previewImage": "image url"
-        }
-      ]
-    }
-    ```
-
-### Get details of a Product from an id
-
-Returns the details of a product specified by its id.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /api/products/:product_id
+  * URL: /api/projects/issues/:issueId
   * Body: none
 
 * Successful Response
@@ -308,26 +316,48 @@ Returns the details of a product specified by its id.
 
     ```json
 
-    {
-        "avgRating": 5.0,
-        "category": "Halloween",
-        "description": "A scary and fun sign for your coffee bar for Halloween!! It's about 12x23 inches in size. No other accessories included",
-        "id": 1,
-        "name": "Witches brew coffee house sign, coffee bar sign, Halloween sign, fall sign, coffee sign, witch sign, gift, PREORDER",
-        "numReviews": 1,
-        "price": "75.10",
-        "productImages": [
-            "https://i.etsystatic.com/16985177/r/il/6ca93a/3417627453/il_794xN.3417627453_omqu.jpg"
-        ],
-        "salesNumber": 639,
-        "seller": "AnyaHoliday",
-        "sellerId": 1,
-        "stock": 5
+    {      
+       "id": 1,
+       "summary": "Forth issue",      
+       "description": "first description",
+       "attachment": "Desktop/Capstone_Project/file/image.jpg",
+       "phase_id": 2,
+       "owner_id": 1,
+       "created_at": "2022-11-22 08:54:36",
+       "updated_at": "2022-11-22 08:54:36",
+       "AllComments": [
+         {
+           "id": 1,
+           "comment": "First comment",      
+           "issue_id": 1,
+           "owner_id": 1,
+           "created_at": "2022-11-22 08:54:36",
+           "updated_at": "2022-11-22 08:54:36",
+         },
+       ],
+       "AllPhases": [
+         {
+           "id": 1,
+           "title": "First phase",      
+           "project_id": 1,
+           "owner_id": 1,
+           "created_at": "2022-11-22 08:54:36",
+           "updated_at": "2022-11-22 08:54:36",
+         },
+       ],
+       "AllUsers": [
+         {
+           "id": 1,
+           "first_name": "Yasha",      
+           "lase_name": "Yang,
+           "is_admin": "True",
+         },
+       ],
     }
 
     ```
 
-* Error response: Couldn't find a Product with the specified id
+* Error response: Couldn't find a Issue with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -340,25 +370,36 @@ Returns the details of a product specified by its id.
     }
     ```
 
-### Create a Product Listing
+### Create a New Issue
 
 Creates and returns a new product.
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/products
+  * URL: /api/projects/issues/:issueId
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "category": "Christmas",
-      "name": "Christmas Tree",
-      "description": "This is a very pretty Christmas Tree",
-      "price": 123.0,
-      "stock": 50
+       "id": 1,
+       "summary": "Forth issue",      
+       "description": "first description",
+       "attachment": "Desktop/Capstone_Project/file/image.jpg",
+       "phase_id": 1,
+       "owner_id": 1,
+       "created_at": "2022-11-22 08:54:36",
+       "updated_at": "2022-11-22 08:54:36",
+       "AllUsers": [
+         {
+           "id": 1,
+           "first_name": "Yasha",      
+           "lase_name": "Yang,
+           "is_admin": "True",
+         },
+       ],
     }
     ```
 
@@ -370,13 +411,24 @@ Creates and returns a new product.
 
     ```json
     {
-      "id": 1,
-      "sellerId": 1,
-      "category": "Christmas",
-      "name": "Christmas Tree",
-      "description": "This is a very pretty Christmas Tree",
-      "price": 123.0,
-      "stock": 50
+       "id": 1,
+       "summary": "Forth issue",      
+       "description": "first description",
+       "attachment": "Desktop/Capstone_Project/file/image.jpg",
+       "phase_id": 1,
+       "owner_id": 1,
+       "created_at": "2022-11-22 08:54:36",
+       "updated_at": "2022-11-22 08:54:36",
+       "assignee": {
+          "id": 1,
+          "fist_name": "Second",
+          "last_name": "User",
+       },
+       "reporter": {
+          "id": 1,
+          "fist_name": "Yasha",
+          "last_name": "Yasha",
+       },
     }
     ```
 
@@ -391,93 +443,43 @@ Creates and returns a new product.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": {
-          "category": "Category is required",
-          "name": "Name is required",
-          "description": "Description is required",
-          "price": "Price is required (number more than 0)",
-          "stock": "Stock is required (number more than 0)"
+          "summary": "Summary is required",
+          "reporter": "Reporter is required",
       }
     }
     ```
 
-### Add an Image to a Product based on the Product's id
+### Add an Attachment to a Issue based on the Issue's id
 
 Create and return a new image for a product specified by id.
 
 * Require Authentication: true
-* Require proper authorization: Product must belong to the current user
-* Request
-  * Method: POST
-  * URL: /api/products/:product_id/images
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+* AWS
 
-    ```json
-    {
-      "url": "image url"
-    }
     ```
 
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+### Edit an Issue
 
-    ```json
-    {
-      "product_id": 1,
-      "url": "image url"
-    }
-    ```
-
-* Error response: Couldn't find a Product with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Product couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-* Error response: Current user is not the seller of this product
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "You are not the seller of this product",
-      "statusCode": 403
-    }
-    ```
-
-### Edit a Product Listing
-
-Updates and returns an existing product.
+Updates and returns an existing issue.
 
 * Require Authentication: true
-* Require proper authorization: Product must belong to the current user
+* All the users can edit all the issues
 * Request
   * Method: PUT
-  * URL: /api/products/:product_id
+  * URL: /api/projects/issues/:issue_id
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
-    {
-      "category": "Christmas",
-      "name": "Christmas Tree",
-      "description": "This is a very pretty Christmas Tree",
-      "price": 123.0,
-      "stock": 50
+    {      
+       "summary": "Forth issue",      
+       "description": "first description",
+       "attachment": "Desktop/Capstone_Project/file/image.jpg",
+       "comment": "New comment", 
+       "phase": "IN PROGRESS",
+       "assignee": "Yasha Yang",
+       "reporter": "Yasha Yang", 
     }
     ```
 
@@ -488,13 +490,27 @@ Updates and returns an existing product.
   * Body:
 
     ```json
-    {
-      "id": 1,
-      "category": "Christmas",
-      "name": "Christmas Tree",
-      "description": "This is a very pretty Christmas Tree",
-      "price": 123.0,
-      "stock": 50
+    {      
+       "id": 1,
+       "summary": "Forth issue",      
+       "description": "first description",
+       "attachment": "Desktop/Capstone_Project/file/image.jpg",
+       "phase_id": 2,
+       "owner_id": 1,
+       "created_at": "2022-11-22 08:54:36",
+       "updated_at": "2022-11-22 08:54:36",
+       "assignee": "Yasha Yang",
+       "reporter": "Yasha Yang", 
+       "Phase": [
+         {
+           "id": 2,
+           "title": "IN PROGRESS",      
+           "project_id": 1,
+           "owner_id": 1,
+           "created_at": "2022-11-22 08:54:36",
+           "updated_at": "2022-11-22 08:54:36",
+         },
+       ],
     }
     ```
 
@@ -509,16 +525,13 @@ Updates and returns an existing product.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": {
-          "category": "Category is required",
-          "name": "Name is required",
-          "description": "Description is required",
-          "price": "Price is required (number more than 0)",
-          "stock": "Stock is required (number more than 0)"
+          "summary": "Summary is required",
+          "reporter": "Reporter is required",
       }
     }
     ```
 
-* Error response: Couldn't find a Product with the specified id
+* Error response: Couldn't find a Issue with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -526,32 +539,20 @@ Updates and returns an existing product.
 
     ```json
     {
-      "message": "Product couldn't be found",
+      "message": "Issue couldn't be found",
       "statusCode": 404
     }
     ```
 
-* Error response: Current user is not the seller of this product
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+### Delete an Issue
 
-    ```json
-    {
-      "message": "You are not the seller of this product",
-      "statusCode": 403
-    }
-    ```
-### Delete a Product Listing
-
-Deletes an existing product.
+Deletes an existing issue.
 
 * Require Authentication: true
 * Require proper authorization: Product must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/products/:product_id
+  * URL: /api/products/issues/:issue_id
   * Body: none
 
 * Successful Response
@@ -567,7 +568,7 @@ Deletes an existing product.
     }
     ```
 
-* Error response: Couldn't find a Product with the specified id
+* Error response: Couldn't find a Issue with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -575,7 +576,7 @@ Deletes an existing product.
 
     ```json
     {
-      "message": "Product couldn't be found",
+      "message": "Issue couldn't be found",
       "statusCode": 404
     }
     ```
