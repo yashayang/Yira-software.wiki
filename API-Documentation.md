@@ -252,7 +252,7 @@ Returns all the phases and issues for the project.
          "Issues": [
           {
             "id": 1,
-            "title": first issue,
+            "title": "first issue",
             "phase_id": 1,
             "owner_id": 1,
             "created_at": "2022-11-22 08:54:36",
@@ -260,7 +260,7 @@ Returns all the phases and issues for the project.
           },
           {
             "id": 2,
-            "title": Second issue,
+            "title": "Second issue",
             "phase_id": 1,
             "owner_id": 1,
             "created_at": "2022-11-22 08:54:36",
@@ -278,7 +278,7 @@ Returns all the phases and issues for the project.
          "AllIssues": [
           {
             "id": 3,
-            "title": Third issue,
+            "title": "Third issue",
             "phase_id": 2,
             "owner_id": 1,
             "created_at": "2022-11-22 08:54:36",
@@ -286,7 +286,7 @@ Returns all the phases and issues for the project.
           },
           {
             "id": 4,
-            "title": Forth issue,
+            "title": "Forth issue",
             "phase_id": 2,
             "owner_id": 1,
             "created_at": "2022-11-22 08:54:36",
@@ -349,7 +349,7 @@ Returns the details of an issue specified by its id.
          {
            "id": 1,
            "first_name": "Yasha",      
-           "lase_name": "Yang,
+           "lase_name": "Yang",
            "is_admin": "True",
          },
        ],
@@ -396,7 +396,7 @@ Creates and returns a new product.
          {
            "id": 1,
            "first_name": "Yasha",      
-           "lase_name": "Yang,
+           "lase_name": "Yang",
            "is_admin": "True",
          },
        ],
@@ -612,7 +612,7 @@ Returns all the phases and issues for the project.
          "Issues": [
           {
             "id": 1,
-            "title": first issue,
+            "title": "first issue",
             "phase_id": 1,
             "owner_id": 1,
             "created_at": "2022-11-22 08:54:36",
@@ -620,7 +620,7 @@ Returns all the phases and issues for the project.
           },
           {
             "id": 2,
-            "title": Second issue,
+            "title": "Second issue",
             "phase_id": 1,
             "owner_id": 1,
             "created_at": "2022-11-22 08:54:36",
@@ -638,7 +638,7 @@ Returns all the phases and issues for the project.
          "AllIssues": [
           {
             "id": 3,
-            "title": Third issue,
+            "title": "Third issue",
             "phase_id": 2,
             "owner_id": 1,
             "created_at": "2022-11-22 08:54:36",
@@ -646,7 +646,7 @@ Returns all the phases and issues for the project.
           },
           {
             "id": 4,
-            "title": Forth issue,
+            "title": "Forth issue",
             "phase_id": 2,
             "owner_id": 1,
             "created_at": "2022-11-22 08:54:36",
