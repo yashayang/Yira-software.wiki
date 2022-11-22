@@ -1,6 +1,6 @@
 # User-facing routes
 
-## Home Page `/`
+## Splash `/`
 
 This page is where you can access to the login page of Yira.
 
@@ -12,7 +12,7 @@ This page is where you can login to use Yira.
 
 This page is where you can signup as a user to use Yira.
 
-## Board Page `/projects`
+## Home Page `/projects`
 
 This page displays the project board with all the phases and issues.
 
