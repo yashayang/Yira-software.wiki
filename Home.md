@@ -1,5 +1,5 @@
 # Welcome to the Jira clone Wiki!
-  ## Feature List
+  ## MVP Features
   ## API Documentation
   ## Database Schema
   ## Frontend Routes
