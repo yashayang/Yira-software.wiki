@@ -64,9 +64,9 @@
     * I can click "Delete" to permanently delete a listing I have posted.
 
 
-## Column
+## Phases (Columns)
 
-### View Phases (columns)
+### View Phases
 
 * As a logged in user, I will have a template of phases on the board page.
   * When I'm on the `/project/:projectid/boards/:boardid`:
