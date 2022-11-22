@@ -581,16 +581,16 @@ Deletes an existing issue.
     }
     ```
 
-## REVIEWS
+## PHASES
 
-### Get all Reviews of the Current User
+### Get all Phases and Issues
 
-Returns all the reviews written by the current user.
+Returns all the phases and issues for the project.
 
-* Require Authentication: true
+* Require Authentication: True
 * Request
   * Method: GET
-  * URL: /api/reviews/current
+  * URL: /api/projects
   * Body: none
 
 * Successful Response
@@ -601,110 +601,78 @@ Returns all the reviews written by the current user.
 
     ```json
     {
-      "Reviews": [
-        {
-          "id": 1,
-          "userId": 1,
-          "productId": 1,
-          "review": "This is an awesome Christmas Tree!",
-          "stars": 5,
-          "createdAt": "2021-11-19 20:39:36",
-          "User": {
+      "AllPhases": [
+       {
+         "id": 1,
+         "title": "TO DO",
+         "project_id": 1,
+         "owner_id": 1,
+         "created_at": "2022-11-22 08:54:36",
+         "updated_at": "2022-11-22 08:54:36",
+         "Issues": [
+          {
             "id": 1,
-            "firstName": "John",
-            "lastName": "Smith"
+            "title": first issue,
+            "phase_id": 1,
+            "owner_id": 1,
+            "created_at": "2022-11-22 08:54:36",
+            "updated_at": "2022-11-22 08:54:36",
           },
-          "Product": {
-            "id": 1,
-            "sellerId": 1,
-            "category": "Christmas",
-            "name": "Christmas Tree",
-            "description": "This is a very pretty Christmas Tree",
-            "price": 123.0,
-            "stock": 50,
-            "previewImage": "image url"
+          {
+            "id": 2,
+            "title": Second issue,
+            "phase_id": 1,
+            "owner_id": 1,
+            "created_at": "2022-11-22 08:54:36",
+            "updated_at": "2022-11-22 08:54:36",
           },
-          "ReviewImages": [
-            {
-              "id": 1,
-              "url": "image url"
-            }
-          ]
-        }
+         ]
+       },
+       {
+         "id": 2,
+         "title": "IN PROGRESS",
+         "project_id": 2,
+         "owner_id": 1,
+         "created_at": "2022-11-22 08:54:36",
+         "updated_at": "2022-11-22 08:54:36",
+         "AllIssues": [
+          {
+            "id": 3,
+            "title": Third issue,
+            "phase_id": 2,
+            "owner_id": 1,
+            "created_at": "2022-11-22 08:54:36",
+            "updated_at": "2022-11-22 08:54:36",
+          },
+          {
+            "id": 4,
+            "title": Forth issue,
+            "phase_id": 2,
+            "owner_id": 1,
+            "created_at": "2022-11-22 08:54:36",
+            "updated_at": "2022-11-22 08:54:36",
+          },
+         ]
+       },
       ]
     }
     ```
 
-### Get all Reviews by a Product's id
+### Create a Phase for a Project based on the Phase's id
 
-Returns all the reviews that belong to a product specified by id.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /api/products/:product_id/reviews
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Reviews": [
-        {
-          "id": 1,
-          "userId": 1,
-          "productId": 1,
-          "review": "This is an awesome Christmas Tree!",
-          "stars": 5,
-          "User": {
-            "id": 1,
-            "firstName": "John",
-            "lastName": "Smith"
-          },
-          "ReviewImages": [
-            {
-              "id": 1,
-              "url": "image url"
-            }
-          ],
-        }
-      ]
-    }
-    ```
-
-* Error response: Couldn't find a Product with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Product couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-### Create a Review for a Product based on the Product's id
-
-Create and return a new review for a product specified by id.
+Create and return a new Phase for a project specified by id.
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/products/:product_id/reviews
+  * URL: /api/products/phases/:phaseId
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "review": "This was an awesome Christmas Tree!",
-      "stars": 5,
+      "title": "QA CHECK",
     }
     ```
 
@@ -716,12 +684,12 @@ Create and return a new review for a product specified by id.
 
     ```json
     {
-      "id": 1,
-      "userId": 1,
-      "productId": 1,
-      "review": "This was an awesome Christmas Tree!",
-      "stars": 5,
-      "createdAt": "2021-11-19 20:39:36"
+      "id": 6,
+      "project_id": 1,
+      "owner_id": 1,
+      "title": "QA CHECK",
+      "created_at": "2022-11-22 08:54:36",
+      "updated_at": "2022-11-22 08:54:36",
     }
     ```
 
@@ -736,26 +704,12 @@ Create and return a new review for a product specified by id.
       "message": "Validation error",
       "statusCode": 400,
       "errors": {
-        "review": "Review text is required",
-        "stars": "Stars must be an integer from 1 to 5",
+        "title": "Phase Title is required",
       }
     }
     ```
 
-* Error response: Couldn't find a Product with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Product couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-* Error response: Review from the current user already exists for the Product
+* Error response: Phase from the current user already exists for the Project
   * Status Code: 403
   * Headers:
     * Content-Type: application/json
@@ -763,93 +717,26 @@ Create and return a new review for a product specified by id.
 
     ```json
     {
-      "message": "User already has a review for this product",
+      "message": "Phase is already being used on this board!",
       "statusCode": 403
     }
     ```
----------???????-----------
----------???????-----------
----------???????-----------
----------???????-----------
-### Add an Image to a Review based on the Review's id
 
-Create and return a new image for a review specified by id.
+### Edit a Phase
+
+Update and return an existing Phase.
 
 * Require Authentication: true
-* Require proper authorization: Review must belong to the current user
-* Request
-  * Method: POST
-  * URL: /api/reviews/:review_id/images
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "url": "image url"
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "url": "image url"
-    }
-    ```
-
-* Error response: Couldn't find a Review with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Review couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-* Error response: Cannot add any more images because there is a maximum of 10
-  images per resource
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Maximum number of images for this resource was reached",
-      "statusCode": 403
-    }
-    ```
----------???????-----------
----------???????-----------
----------???????-----------
-
-### Edit a Review
-
-Update and return an existing review.
-
-* Require Authentication: true
-* Require proper authorization: Review must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/reviews/:review_id
+  * URL: /api/products/phases/:phaseId
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "review": "This was an awesome Christmas Tree!",
-      "stars": 5,
+      "title": "PRODUCT CHECK"
     }
     ```
 
@@ -861,12 +748,12 @@ Update and return an existing review.
 
     ```json
     {
-      "id": 1,
-      "userId": 1,
-      "productId": 1,
-      "review": "This was an awesome Christmas Tree!",
-      "stars": 5,
-      "createdAt": "2021-11-19 20:39:36"
+      "id": 6,
+      "project_id": 1,
+      "owner_id": 1,
+      "title": "PRODUCT CHECK",
+      "created_at": "2022-11-22 08:54:36",
+      "updated_at": "2022-11-22 08:54:36",
     }
     ```
 
@@ -881,8 +768,7 @@ Update and return an existing review.
       "message": "Validation error",
       "statusCode": 400,
       "errors": {
-        "review": "Review text is required",
-        "stars": "Stars must be an integer from 1 to 5",
+        "title": "Title text is required"
       }
     }
     ```
@@ -895,20 +781,20 @@ Update and return an existing review.
 
     ```json
     {
-      "message": "Review couldn't be found",
+      "message": "Phase couldn't be found",
       "statusCode": 404
     }
     ```
 
-### Delete a Review
+### Delete a Phase
 
-Delete an existing review.
+Delete an existing Phase.
 
 * Require Authentication: true
-* Require proper authorization: Review must belong to the current user
+* Require proper authorization: Phase must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/reviews/:review_id
+  * URL: /api/products/phases/:phaseId
   * Body: none
 
 * Successful Response
@@ -932,360 +818,7 @@ Delete an existing review.
 
     ```json
     {
-      "message": "Review couldn't be found",
+      "message": "Phase couldn't be found",
       "statusCode": 404
-    }
-    ```
-
-## CART ITEMS
-
-### Get all the Current User's Cart Items
-
-Return all the products that the current user has added to their cart.
-
-* Require Authentication: true
-* Request
-  * Method: GET
-  * URL: /api/cart_items/current
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "CartItems": [
-        {
-          "id": 1,
-          "productId": 1,
-          "Product": {
-            "id": 1,
-            "sellerId": 1,
-            "category": "Christmas",
-            "name": "Christmas Tree",
-            "description": "This is a pretty Christmas Tree.",
-            "price": 123.0,
-            "stock": 50,
-            "previewImage": "image url"
-          },
-          "userId": 2,
-          "orderId": None,
-          "quantity": 1
-        }
-      ]
-    }
-    ```
------????-----
------????-----
------????-----
------????-----
-### Get all Cart Items of a Product based on the Product's id
-
-Return all Carts a Product has been added to based on the Product's id. Showing how many people have added this item to their cart.
-
-* Require Authentication: true
-* Request
-  * Method: GET
-  * URL: /api/products/:product_id/cart_items
-  * Body: none
-
-* Successful Response: 
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "totalNumInCarts": 5,
-      "CartItems": [
-        {
-          "productId": 1,
-          "quantity": 1
-        }
-      ]
-    }
-    ```
-
-* Error response: Couldn't find a Product with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Product couldn't be found",
-      "statusCode": 404
-    }
-    ```
------????-----
------????-----
------????-----
------????-----
-
-
-### Create a Cart Item from a Product based on the Product's id
-
-Add a specific product to the logged in user's cart.
-
-* Require Authentication: true
-* Require proper authorization: Product must NOT be listed by the current user
-* Request
-  * Method: POST
-  * URL: /api/products/:product_id/cart_items
-  * Body:
-
-    ```json
-    {
-      "quantity": 1
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "userId": 1,
-      "productId": 2,
-      "orderId": None,
-      "quantity": 1
-    }
-    ```
-
-* Error response: Body validation errors
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Validation error",
-      "statusCode": 400,
-      "errors": {
-        "quantity": "Quantity must be greater than 0 and fewer than number of stock"
-      }
-    }
-    ```
-
-* Error response: Couldn't find a Product with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Product couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-* Error response: Current user cannot be the seller of the product to add it to their cart.
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "You can not add your own product to cart",
-      "statusCode": 400
-    }
-    ```
-
-### Edit a Cart Item
-
-Update the quantity of a Cart Item.
-
-* Require Authentication: true
-* Require proper authorization: Cart Item must have been added by the current user
-* Request
-  * Method: PUT
-  * URL: /api/cart_items/:cart_item_id
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "quantity": 2
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "userId": 1,
-      "productId": 2,
-      "orderId": None,
-      "quantity": 2
-    }
-    ```
-
-* Error response: Body validation errors
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Validation error",
-      "statusCode": 400,
-      "errors": {
-        "quantity": "Quantity must be greater than 0 and fewer than number in stock"
-      }
-    }
-    ```
-
-* Error response: Couldn't find a Cart Item with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Cart Item couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-### Delete a Cart Item
-
-Delete an existing cart item.
-
-* Require Authentication: true
-* Require proper authorization: Cart Item must have been added by the current user 
-* Request
-  * Method: DELETE
-  * URL: /api/cart_items/:cart_item_id
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Successfully deleted",
-      "statusCode": 200
-    }
-    ```
-
-* Error response: Couldn't find a Cart Item with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Cart Item couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-* Error response: Couldn't find a Cart Item with the specified id
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "You are not the owner of this cart item",
-      "statusCode": 400
-    }
-    ```
-
-### Checkout all the Current User's Cart Items
-
-Checkout all the products that the current user has added to their cart.
-
-* Require Authentication: true
-* Request
-  * Method: DELETE
-  * URL: /api/cart_items/checkout
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "these items have been purchased: 
-        [{'product_id': 7, 'name': 'Christmas Tree', 'quantity': 3}]"
-    }
-    ```
-* Error response: Product does not have enough stock
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "errors": "not enough stock for product: {product name}",
-      "statusCode": 400
-    }
-    ```
-
-## Add Query Filters to Get All Product Listings
-
-Return products filtered by query parameters.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /api/products
-  * Query Parameters
-    * keyword: string
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Products":[
-        {
-          "id": 1,
-          "sellerId": 1,
-          "category": "Christmas",
-          "name": "Christmas Tree",
-          "description": "This is a very pretty Christmas Tree",
-          "price": 123.0,
-          "stock": 50,
-          "avgRating": 4.5,
-          "numReviews": 8,
-          "storeName": "AnyaTuTu",
-          "previewImage": "image url"
-        }
-      ]
     }
     ```
