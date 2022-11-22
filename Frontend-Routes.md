@@ -1,6 +1,6 @@
 # User-facing routes
 
-## Splash `/`
+## Splash Page `/`
 
 This page is where you can access to the login page of Yira.
 
