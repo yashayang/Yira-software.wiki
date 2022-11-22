@@ -1,1 +1,2 @@
-![Yira DB Schema](https://user-images.githubusercontent.com/1794317/203223200-1319566c-bf57-4618-a9c3-f7bf7e258b52.png)
+
+![Yira DB Schema3](https://user-images.githubusercontent.com/1794317/203369171-53cd81aa-11da-408c-829e-f192c5634dd3.png)
