@@ -92,10 +92,10 @@ information.
     ```json
     {
       "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
+      "first_name": "John",
+      "last_name": "Smith",
+      "is_admin": "True",
       "email": "john.smith@gmail.com",
-      "username": "JohnSmith",
       "token": ""
     }
     ```
@@ -145,10 +145,10 @@ user's information.
 
     ```json
     {
-      "firstName": "John",
-      "lastName": "Smith",
+      "first_name": "John",
+      "last_name": "Smith",
       "email": "john.smith@gmail.com",
-      "username": "JohnSmith",
+      "is_admin": "False",
       "password": "secret password"
     }
     ```
@@ -162,10 +162,10 @@ user's information.
     ```json
     {
       "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
+      "first_name": "John",
+      "last_name": "Smith",
+      "is_admin": "True",
       "email": "john.smith@gmail.com",
-      "username": "JohnSmith",
       "token": ""
     }
     ```
@@ -186,22 +186,6 @@ user's information.
     }
     ```
 
-* Error response: User already exists with the specified username
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "User already exists",
-      "statusCode": 403,
-      "errors": {
-        "username": "User with that username already exists"
-      }
-    }
-    ```
-
 * Error response: Body validation errors
   * Status Code: 400
   * Headers:
@@ -214,7 +198,6 @@ user's information.
       "statusCode": 400,
       "errors": {
         "email": "Invalid email",
-        "username": "Username is required",
         "firstName": "First Name is required",
         "lastName": "Last Name is required"
       }
