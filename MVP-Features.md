@@ -6,14 +6,14 @@
 * Users has to login to use the features.
 * Logged out users are directed to the home page.
 
-## 2. Issues(tickets)
+## 2. Issues (tickets)
 
 * Logged in users can create new issues(AWS).
 * Logged in users can edit new issues.
 * Logged in users can delete new issues.
 * Logged in users can view all the issues on the board.
 
-## 3. Phases(Columns on the board)
+## 3. Phases (Columns on the board)
 
 * Logged in users can create new column.
 * Logged in users can edit new column.
