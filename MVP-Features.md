@@ -13,7 +13,7 @@
 * Logged in users can delete new issues.
 * Logged in users can view all the issues on the board.
 
-## 3. Phases (Columns on the board)
+## 3. Phases (columns on the board)
 
 * Logged in users can create new column.
 * Logged in users can edit new column.
