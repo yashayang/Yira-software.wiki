@@ -9,18 +9,23 @@
 ## 2. Issues (tickets)
 
 * Logged in users can create new issues(AWS).
-* Logged in users can edit new issues.
-* Logged in users can delete new issues.
+* Logged in users can edit issues.
+* Logged in users can delete issues.
 * Logged in users can view all the issues on the board.
 
 ## 3. Phases (columns on the board)
 
 * Logged in users can create new column.
-* Logged in users can edit new column.
-* Logged in users can delete new column.
+* Logged in users can edit column.
+* Logged in users can delete column.
 * Logged in users can view all the column on the board.
 
-## 4. Search
+## 4. Projects
+
+* Logged in users can create new project.
+* Logged in users can edit project.
+* Logged in users can delete project.
+* Logged in users can view all the projects.
 
 * Logged in users can search for products via keyword (case insensitive).
 
@@ -31,8 +36,11 @@
 * Logged in users can delete new Road Map.
 * Logged in users can view all the Road Map on the Road Map Tap.
 
+## 6. (Bonus) Search
 
-## 6. (Bonus) Filter
+* Logged in users can search the boards by keyword
+
+## 7. (Bonus) Filter
 
 * Logged in users can view the boards by Assignee
 
