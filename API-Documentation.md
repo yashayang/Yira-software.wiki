@@ -389,7 +389,24 @@ Creates and returns a new product.
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/projects/issues
+  * URL: /api/projects/phases/<int:phase_id>/issues
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {      
+       "id": 1,
+       "summary": "Forth issue",      
+       "description": "first description",
+       "attachment": "Desktop/Capstone_Project/file/image.jpg",
+       "phase_id": 2,
+       "owner_id": 1,
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -438,35 +455,6 @@ Creates and returns a new product.
     }
     ```
 
-* Successful Response
-  * Status Code: 201
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-       "id": 1,
-       "summary": "Forth issue",      
-       "description": "first description",
-       "attachment": "Desktop/Capstone_Project/file/image.jpg",
-       "phase_id": 1,
-       "owner_id": 1,
-       "created_at": "2022-11-22 08:54:36",
-       "updated_at": "2022-11-22 08:54:36",
-       "assignee": {
-          "id": 1,
-          "fist_name": "Second",
-          "last_name": "User",
-       },
-       "reporter": {
-          "id": 1,
-          "fist_name": "Yasha",
-          "last_name": "Yasha",
-       },
-    }
-    ```
-
 * Error Response: Body validation error
   * Status Code: 400
   * Headers:
@@ -476,7 +464,7 @@ Creates and returns a new product.
     ```json
     {
       "message": "Validation Error",
-      "statusCode": 400,
+      "statusCode": 401,
       "errors": {
           "summary": "Summary is required",
           "reporter": "Reporter is required",
@@ -501,7 +489,7 @@ Updates and returns an existing issue.
 * All the users can edit all the issues
 * Request
   * Method: PUT
-  * URL: /api/projects/issues/:issue_id
+  * URL: /api/projects/phases/:phase_id/issues/:issue_id
   * Headers:
     * Content-Type: application/json
   * Body:
