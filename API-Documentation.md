@@ -59,7 +59,7 @@ Returns the information about the current user that is logged in.
       "first_name": "John",
       "last_name": "Smith",
       "email": "john.smith@gmail.com",
-      "username": "JohnSmith"
+      "is_admin": "True"
     }
     ```
 
