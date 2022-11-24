@@ -489,7 +489,7 @@ Updates and returns an existing issue.
 * All the users can edit all the issues
 * Request
   * Method: PUT
-  * URL: /api/projects/phases/:phase_id/issues/:issue_id
+  * URL: /api/projects/issues/:issue_id
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -498,11 +498,10 @@ Updates and returns an existing issue.
     {      
        "summary": "Forth issue",      
        "description": "first description",
+       "owner_id": 2,
        "attachment": "Desktop/Capstone_Project/file/image.jpg",
        "comment": "New comment", 
-       "phase": "IN PROGRESS",
-       "assignee": "Yasha Yang",
-       "reporter": "Yasha Yang", 
+       "phase_id": 2,
     }
     ```
 
@@ -522,8 +521,6 @@ Updates and returns an existing issue.
        "owner_id": 1,
        "created_at": "2022-11-22 08:54:36",
        "updated_at": "2022-11-22 08:54:36",
-       "assignee": "Yasha Yang",
-       "reporter": "Yasha Yang", 
        "Phase": [
          {
            "id": 2,
