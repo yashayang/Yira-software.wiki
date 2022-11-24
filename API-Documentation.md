@@ -63,6 +63,37 @@ Returns the information about the current user that is logged in.
     }
     ```
 
+### Get All Users
+
+Returns the information about the All the users that is logged in.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/users
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "users": [
+      {
+         "id": 1,
+         "first_name": "John",
+         "last_name": "Smith",
+         "email": "john.smith@gmail.com",
+         "is_admin": "True",
+      },
+     ]
+    }
+    ```
+
+
 ### Log In a User
 
 Logs in a current user with valid credentials and returns the current user's
