@@ -352,6 +352,11 @@ Returns the details of an issue specified by its id.
            "owner_id": 1,
            "created_at": "2022-11-22 08:54:36",
            "updated_at": "2022-11-22 08:54:36",
+           "Project": {
+             "id": 1,
+              "name": "Project name",
+              "owner_id": 1,
+           },
          },
        "User":
          {
