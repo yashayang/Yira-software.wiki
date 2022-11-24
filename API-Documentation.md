@@ -276,6 +276,14 @@ Returns all the phases and issues for the project.
             "owner_id": 1,
             "created_at": "2022-11-22 08:54:36",
             "updated_at": "2022-11-22 08:54:36",
+            "user":     
+             {
+               "id": 1,
+               "first_name": "John",
+               "last_name": "Smith",
+               "email": "john.smith@gmail.com",
+               "is_admin": "True"
+             }
           },
           {
             "id": 2,
@@ -284,6 +292,14 @@ Returns all the phases and issues for the project.
             "owner_id": 1,
             "created_at": "2022-11-22 08:54:36",
             "updated_at": "2022-11-22 08:54:36",
+            "user":     
+             {
+               "id": 1,
+               "first_name": "John",
+               "last_name": "Smith",
+               "email": "john.smith@gmail.com",
+               "is_admin": "True"
+             }
           },
          ]
        },
