@@ -232,10 +232,15 @@ Returns all the phases and issues for the project.
          "owner_id": 1,
          "created_at": "2022-11-22 08:54:36",
          "updated_at": "2022-11-22 08:54:36",
-         "Issues": [
+         "Project": {
+            "id": 1,
+            "name": "Project name",
+            "owner_id": 1,
+         },
+         "AllIssues": [
           {
             "id": 1,
-            "title": "first issue",
+            "summary": "first issue",
             "phase_id": 1,
             "owner_id": 1,
             "created_at": "2022-11-22 08:54:36",
@@ -243,34 +248,8 @@ Returns all the phases and issues for the project.
           },
           {
             "id": 2,
-            "title": "Second issue",
+            "summary": "Second issue",
             "phase_id": 1,
-            "owner_id": 1,
-            "created_at": "2022-11-22 08:54:36",
-            "updated_at": "2022-11-22 08:54:36",
-          },
-         ]
-       },
-       {
-         "id": 2,
-         "title": "IN PROGRESS",
-         "project_id": 2,
-         "owner_id": 1,
-         "created_at": "2022-11-22 08:54:36",
-         "updated_at": "2022-11-22 08:54:36",
-         "AllIssues": [
-          {
-            "id": 3,
-            "title": "Third issue",
-            "phase_id": 2,
-            "owner_id": 1,
-            "created_at": "2022-11-22 08:54:36",
-            "updated_at": "2022-11-22 08:54:36",
-          },
-          {
-            "id": 4,
-            "title": "Forth issue",
-            "phase_id": 2,
             "owner_id": 1,
             "created_at": "2022-11-22 08:54:36",
             "updated_at": "2022-11-22 08:54:36",
