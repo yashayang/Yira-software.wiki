@@ -344,7 +344,7 @@ Returns the details of an issue specified by its id.
            "updated_at": "2022-11-22 08:54:36",
          },
        ],
-       "AllPhases": [
+       "Phase":
          {
            "id": 1,
            "title": "First phase",      
@@ -353,15 +353,13 @@ Returns the details of an issue specified by its id.
            "created_at": "2022-11-22 08:54:36",
            "updated_at": "2022-11-22 08:54:36",
          },
-       ],
-       "AllUsers": [
+       "User":
          {
            "id": 1,
            "first_name": "Yasha",      
            "lase_name": "Yang",
            "is_admin": "True",
          },
-       ],
     }
 
     ```
