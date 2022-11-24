@@ -389,29 +389,52 @@ Creates and returns a new product.
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/projects/issues/:issueId
+  * URL: /api/projects/issues
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
-    {
+    {      
        "id": 1,
        "summary": "Forth issue",      
        "description": "first description",
        "attachment": "Desktop/Capstone_Project/file/image.jpg",
-       "phase_id": 1,
+       "phase_id": 2,
        "owner_id": 1,
        "created_at": "2022-11-22 08:54:36",
        "updated_at": "2022-11-22 08:54:36",
-       "AllUsers": [
+       "AllComments": [
+         {
+           "id": 1,
+           "comment": "First comment",      
+           "issue_id": 1,
+           "owner_id": 1,
+           "created_at": "2022-11-22 08:54:36",
+           "updated_at": "2022-11-22 08:54:36",
+         },
+       ],
+       "Phase":
+         {
+           "id": 1,
+           "title": "First phase",      
+           "project_id": 1,
+           "owner_id": 1,
+           "created_at": "2022-11-22 08:54:36",
+           "updated_at": "2022-11-22 08:54:36",
+           "Project": {
+             "id": 1,
+              "name": "Project name",
+              "owner_id": 1,
+           },
+         },
+       "User":
          {
            "id": 1,
            "first_name": "Yasha",      
            "lase_name": "Yang",
            "is_admin": "True",
          },
-       ],
     }
     ```
 
