@@ -685,7 +685,7 @@ Create and return a new Phase for a project specified by id.
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/projects/phases
+  * URL: /api/projects/<int:project_id>/phases
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -759,7 +759,9 @@ Update and return an existing Phase.
 
     ```json
     {
-      "title": "PRODUCT CHECK"
+      "title": "PRODUCT CHECK",
+      "project_id": 1,
+      "owner_id": 1,
     }
     ```
 
