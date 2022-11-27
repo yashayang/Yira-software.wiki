@@ -693,9 +693,9 @@ Create and return a new Phase for a project specified by id.
     ```json
     {
       "title": "QA CHECK",
-      "project_id" = 1,
-      "owner_id" = 1,
-      "created_at"= "2022-11-22 08:54:36"
+      "project_id": 1,
+      "owner_id": 1,
+      "created_at": "2022-11-22 08:54:36"
     }
     ```
 
